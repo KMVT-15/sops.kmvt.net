@@ -18,13 +18,13 @@ const head = (title, cssHref, extra = "") => `<!doctype html>
 </head>`;
 
 /**
- * Print footer ("Sunnyvale SOP · Updated November 9, 2026" / "Page 1"); it's per page because it needs the
- * title and date. Pages are numbered from 1 after the printed cover (site.css), with no "of N": Chrome's
+ * Print footer ("Sunnyvale · Updated 11/9/26" / "Page 1"); it's per page because it needs the title and
+ * date. Pages are numbered from 1 after the printed cover (site.css), with no "of N": Chrome's
  * counter(pages) always counts the cover, and CSS can't subtract from it.
  */
 function pageCss(title, updated) {
   const safe = (s) => s.replace(/["\\<>]/g, "");
-  const left = safe(title) + " SOP" + (updated ? " · Updated " + safe(updated) : "");
+  const left = safe(title) + (updated ? " · Updated " + safe(updated) : "");
   return '@page{@bottom-left{content:"' + left + '";font:8pt/1 "Futura PT","Jost",sans-serif;color:#6f6a76}' +
     '@bottom-right{content:"Page " counter(page);font:8pt/1 "Futura PT","Jost",sans-serif;color:#6f6a76}}';
 }
@@ -101,15 +101,16 @@ ${updated ? `<p class="cover-updated">Updated ${esc(updated)}</p>\n` : ""}</sect
  * @param {object} p
  * @param {string} p.title
  * @param {string} p.updated  formatted "Updated" date, or ""
+ * @param {string} [p.updatedShort]  the same date as M/D/YY, for the print footer
  * @param {object|null} [p.icon]  the page icon from Assets#icon(), for the printed cover
  * @param {string} p.content  rendered body HTML
  * @param {string} p.cssHref
  * @param {string} p.jsHref  photo viewer script
  * @param {Array} p.headings  outline() of the page
  */
-export function sopPage({ title, updated, icon = null, content, cssHref, jsHref, headings }) {
+export function sopPage({ title, updated, updatedShort = "", icon = null, content, cssHref, jsHref, headings }) {
   const meta = updated ? `<p class="doc-meta">Updated ${esc(updated)}</p>` : "";
-  const extra = `\n<style>${pageCss(title, updated)}</style>` + (jsHref ? `\n<script src="${esc(jsHref)}" defer></script>` : "");
+  const extra = `\n<style>${pageCss(title, updatedShort)}</style>` + (jsHref ? `\n<script src="${esc(jsHref)}" defer></script>` : "");
   return `${head(`${title} · KMVT SOP`, cssHref, extra)}
 <body>
 ${toc(headings)}${cover({ title, updated, icon })}<main class="sheet">

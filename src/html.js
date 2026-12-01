@@ -43,6 +43,16 @@ export function fmtDate(iso, timeZone) {
   return new Intl.DateTimeFormat("en-US", { timeZone, year: "numeric", month: "long", day: "numeric" }).format(d);
 }
 
+/** Short date for the print footer, e.g. "12/1/26". Date-only values aren't shifted, like fmtDate. */
+export function fmtShortDate(iso, timeZone) {
+  if (!iso) return "";
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (m) return `${Number(m[2])}/${Number(m[3])}/${m[1].slice(2)}`;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return new Intl.DateTimeFormat("en-US", { timeZone, year: "2-digit", month: "numeric", day: "numeric" }).format(d);
+}
+
 /** Date + time, e.g. "October 9, 2026 at 6:42 PM". */
 export function fmtDateTime(date, timeZone) {
   return new Intl.DateTimeFormat("en-US", { timeZone, dateStyle: "long", timeStyle: "short" }).format(date);

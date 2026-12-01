@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { fmtShortDate } from "../src/html.js";
 import { coverTitleSize, longestLine, sopPage } from "../src/pages.js";
 
 test("longestLine: the best split of words over at most n lines", () => {
@@ -26,8 +27,15 @@ test("cover: escaped title and date; no icon means no disc", () => {
   assert.doesNotMatch(cover, /cover-icon|cover-updated/);
 });
 
-test("print footer: title and Updated date on the left, quotes stripped; no date, no Updated", () => {
-  const page = (title, updated) => sopPage({ title, updated, content: "", cssHref: "x.css", jsHref: "", headings: [] });
-  assert.match(page('Say "hi"', "November 9, 2026"), /@bottom-left\{content:"Say hi SOP · Updated November 9, 2026";/);
-  assert.match(page("Los Altos", ""), /@bottom-left\{content:"Los Altos SOP";/);
+test("print footer: title and short Updated date on the left, quotes stripped; no date, no Updated", () => {
+  const page = (title, updatedShort) => sopPage({ title, updated: "", updatedShort, content: "", cssHref: "x.css", jsHref: "", headings: [] });
+  assert.match(page('Say "hi"', "11/9/26"), /@bottom-left\{content:"Say hi · Updated 11\/9\/26";/);
+  assert.match(page("Los Altos", ""), /@bottom-left\{content:"Los Altos";/);
+});
+
+test("fmtShortDate: M/D/YY in the site time zone; date-only values aren't shifted", () => {
+  const tz = "America/Los_Angeles";
+  assert.equal(fmtShortDate("2026-12-02T03:30:00.000Z", tz), "12/1/26"); // evening of Dec 1 in California
+  assert.equal(fmtShortDate("2026-01-02", tz), "1/2/26");
+  assert.equal(fmtShortDate("", tz), "");
 });

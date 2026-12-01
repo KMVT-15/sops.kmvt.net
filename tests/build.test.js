@@ -47,7 +47,7 @@ test("builds a home page plus one page per SOP, leaving out Template", async () 
   assert.match(sv, /<a class="home-link" href="index.html"/);
   assert.doesNotMatch(sv + home, /kmvt15\.org<\/span>|class="site"/, "no kmvt15.org text in the header");
   assert.match(sv, /<p class="doc-meta">Updated October 9, 2026<\/p>/);
-  assert.match(sv, /@bottom-left\{content:"Sunnyvale SOP · Updated October 9, 2026";/);
+  assert.match(sv, /@bottom-left\{content:"Sunnyvale · Updated 10\/9\/26";/);
   assert.match(sv, /@bottom-right\{content:"Page " counter\(page\);/, "no \"of N\": Chrome's total would count the cover");
   assert.match(sv, /<link rel="stylesheet" href="assets\/site\.css\?v=[0-9a-f]{8}">/);
   assert.match(sv, /<script src="assets\/site\.js\?v=[0-9a-f]{8}" defer><\/script>/);
