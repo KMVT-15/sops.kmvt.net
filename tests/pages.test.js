@@ -25,3 +25,9 @@ test("cover: escaped title and date; no icon means no disc", () => {
   assert.match(cover, /<p class="cover-title" style="font-size:96pt">A &amp; B<\/p>/);
   assert.doesNotMatch(cover, /cover-icon|cover-updated/);
 });
+
+test("print footer: title and Updated date on the left, quotes stripped; no date, no Updated", () => {
+  const page = (title, updated) => sopPage({ title, updated, content: "", cssHref: "x.css", jsHref: "", headings: [] });
+  assert.match(page('Say "hi"', "November 9, 2026"), /@bottom-left\{content:"Say hi SOP · Updated November 9, 2026";/);
+  assert.match(page("Los Altos", ""), /@bottom-left\{content:"Los Altos SOP";/);
+});

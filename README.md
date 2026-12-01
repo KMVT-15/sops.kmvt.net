@@ -156,7 +156,7 @@ How Notion content is styled (same as the old tool, except photos are bigger and
 | Table with **Header row** / **Header column** turned on | Shaded header row / first column |
 | `Change Log` heading/database | Left out |
 
-To print an SOP or save it as a PDF, use the browser's Print (⌘P / Ctrl+P). The first page is a binder cover: the KMVT logo, the page's Notion icon, the title and the Updated date (Chrome/Edge; it's never shown on screen). For a sharp printed logo, give the page a large icon in Notion (800px or more, or an SVG). Printed pages get the KMVT footer and page numbers (Chrome/Edge); the cover counts as page 1. Photos print at three-quarters of the text width, left-aligned and at most 5in tall. When a photo or step wouldn't fit at the bottom of a page and would leave a big empty gap, the photos on that page print a little smaller still so it fits. On screen, photos always stay full width. This assumes US Letter at 100% scale.
+To print an SOP or save it as a PDF, use the browser's Print (⌘P / Ctrl+P). The first page is a binder cover: the KMVT logo, the page's Notion icon, the title and the Updated date (Chrome/Edge; it's never shown on screen). For a sharp printed logo, give the page a large icon in Notion (800px or more, or an SVG). Printed pages get a footer with the SOP's name, its Updated date and the page number (Chrome/Edge). Numbering starts at 1 after the cover. Photos print at three-quarters of the text width, left-aligned and at most 5in tall. When a photo or step wouldn't fit at the bottom of a page and would leave a big empty gap, the photos on that page print a little smaller still so it fits. On screen, photos always stay full width. This assumes US Letter at 100% scale.
 
 ---
 

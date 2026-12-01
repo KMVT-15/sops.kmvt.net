@@ -69,11 +69,11 @@ html.print-measure figure.photo img[data-print-scale]{width:calc(var(--print-sca
 }
 
 /* printed cover (src/pages.js cover()): the first page of a printout, edge to edge on US Letter, with no
-   footer; never shown on screen. It counts as page 1, so the SOP itself starts on "Page 2 of N". Browsers
+   footer; never shown on screen. It isn't counted, so the SOP itself starts on "Page 1" (src/pages.js). Browsers
    without named pages (@page cover) print no cover, rather than one split across pages. It sits outside
    .sheet and ends with a page break, so it doesn't move anything assets/site.js measures. */
 .print-cover{display:none}
-@page cover{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+@page cover{margin:0;counter-increment:page 0;@bottom-left{content:none}@bottom-right{content:none}}
 @media print{
   @supports (page:cover){
     .print-cover{display:block;page:cover;break-after:page;position:relative;width:8.5in;height:11in;overflow:hidden;

@@ -17,11 +17,16 @@ const head = (title, cssHref, extra = "") => `<!doctype html>
 <link rel="stylesheet" href="${esc(cssHref)}">${extra}
 </head>`;
 
-/** Print footer ("KMVT 15 · Sunnyvale SOP" / "Page X of Y"); needs the title, so it's per page. */
-function pageCss(title) {
-  const safe = title.replace(/["\\<>]/g, "");
-  return '@page{@bottom-left{content:"KMVT 15 · ' + safe + ' SOP";font:8pt/1 "Futura PT","Jost",sans-serif;color:#6f6a76}' +
-    '@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt/1 "Futura PT","Jost",sans-serif;color:#6f6a76}}';
+/**
+ * Print footer ("Sunnyvale SOP · Updated November 9, 2026" / "Page 1"); it's per page because it needs the
+ * title and date. Pages are numbered from 1 after the printed cover (site.css), with no "of N": Chrome's
+ * counter(pages) always counts the cover, and CSS can't subtract from it.
+ */
+function pageCss(title, updated) {
+  const safe = (s) => s.replace(/["\\<>]/g, "");
+  const left = safe(title) + " SOP" + (updated ? " · Updated " + safe(updated) : "");
+  return '@page{@bottom-left{content:"' + left + '";font:8pt/1 "Futura PT","Jost",sans-serif;color:#6f6a76}' +
+    '@bottom-right{content:"Page " counter(page);font:8pt/1 "Futura PT","Jost",sans-serif;color:#6f6a76}}';
 }
 
 const TOC_ICON = '<svg class="toc-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" ' +
@@ -104,7 +109,7 @@ ${updated ? `<p class="cover-updated">Updated ${esc(updated)}</p>\n` : ""}</sect
  */
 export function sopPage({ title, updated, icon = null, content, cssHref, jsHref, headings }) {
   const meta = updated ? `<p class="doc-meta">Updated ${esc(updated)}</p>` : "";
-  const extra = `\n<style>${pageCss(title)}</style>` + (jsHref ? `\n<script src="${esc(jsHref)}" defer></script>` : "");
+  const extra = `\n<style>${pageCss(title, updated)}</style>` + (jsHref ? `\n<script src="${esc(jsHref)}" defer></script>` : "");
   return `${head(`${title} · KMVT SOP`, cssHref, extra)}
 <body>
 ${toc(headings)}${cover({ title, updated, icon })}<main class="sheet">
