@@ -18,6 +18,7 @@ The SOP page design was approved by the owner over several review rounds. **[ref
 - **Approved changes so far:**
   - 2026-10-09: photos are as wide as their container (was max 3.2in × 2.2in), capped at 4.5in tall, with no border or white background. This supersedes the photo-size rules in the reference AGENTS.md §8. Print now runs longer: Sunnyvale is 6 Letter pages with its fixture photos.
   - 2026-10-20: photos are always full width of their container (`width:100%`), with no height cap; small images scale up. Supersedes the 4.5in cap above. Sunnyvale still prints on 6 Letter pages; a tall portrait photo would now take most of a page.
+  - 2026-12-01: **brand fonts from Adobe Fonts, headings at Brandon Bold.** Headings and step-number badges that were 800 are 700: with the Adobe kit, 800 picks Brandon Black (owner: "rendering too bold"). See Fonts below.
   - 2026-10-09: the **kmvt15.org** text at the top right of the header was removed (owner request). The header is now just the lockup and the purple rule.
   - 2026-10-09: the on-screen **Print / Save PDF button was removed** (owner request), along with its CSS. Browser printing (⌘P) still uses the print styles and footer.
   - 2026-10-09: on screen the background is plain white, with no "paper sheet" (no gray surround, shadow or rounded edge). Content stays centered at max 8.5in with the same padding. This supersedes the reference AGENTS.md §3.3 and §11 screen look; print is unchanged.
@@ -46,6 +47,9 @@ Order matters in `build()`: **every** page is converted before **any** page is r
 
 ## Website decisions (on top of the print spec)
 
+- **Fonts** (owner, 2026-12-01): Brandon Grotesque (headings) and Futura PT (body) come from KMVT's Adobe Fonts web project, `ADOBE_FONTS` in pages.js (`use.typekit.net/bqk6vot.css`), the same kit as `~/Projects/kmvt15.org` (its STYLE.md). **Never self-host the Brandon or Futura files**: the license covers only Adobe's embed.
+  - The kit has brandon-grotesque 100–900 at their real CSS weights and futura-pt 400, 400 italic and 500. Headings use 700 (Bold); 800 would round up to Black (900). Body bold (600) gets Futura 500.
+  - Offline, or while the kit loads: headings use `KMVT Head` (fonts.css), which is an installed Brandon Grotesque Bold, else Jost Bold. It's a separate face because Brandon's desktop files label Bold as weight 450 and Black as 500, so asking them for 700 gives Black. Body text falls back to an installed Futura PT, else Jost.
 - **Flat files with relative links** (`sunnyvale.html`, `assets/…`). This works at any URL path, on any web server, and from a file share. Don't switch to `/sunnyvale/` folders.
 - **Shared assets** instead of base64 embedding. Images get content-hashed names; the CSS link has a `?v=hash` query.
 - **Logo links home** on SOP pages. The owner said a back button isn't needed, so there's no visible one.
@@ -70,7 +74,7 @@ Order matters in `build()`: **every** page is converted before **any** page is r
   - `cover()` in pages.js, styles in site.css. The markup sits before `<main class="sheet">`, so parity (which compares inside `main`) and the print fitting (which measures `.sheet`) don't see it. It's `display:none` on screen and in `html.print-measure`. It ends with `break-after: page`, so the document's page breaks are unchanged: the demo prints the same pages, one later. **Keep it outside `.sheet`.**
   - It's a named page (`@page cover`): no margins and no footer. Browsers without named pages (`@supports (page:cover)` fails) print no cover rather than one split over two pages. `counter-increment: page 0` keeps the cover out of the page numbers, so the SOP starts on page 1 (owner request).
   - Title size: `coverTitleSize()` picks the largest size up to 96pt that fits one line, estimated from the character count using Jost Bold's widths, the widest of the heading fonts. If that would be under 60pt, the title wraps onto 2–3 balanced lines instead (never below 40pt).
-  - The title uses the `KMVT Cover Title` font face (fonts.css): installed Brandon Grotesque **Bold**, else Jost Bold. It can't use `--font-head` at 700 because Brandon's files label Bold as weight 450 and Black as 500, so 700 picks Black.
+  - The title uses `--font-head` at 700: Brandon Grotesque Bold (see Fonts).
   - Icon: `Assets#icon()` also makes an 800px copy (`COVER_ICON_PX`, about 300 dpi at 2.6in), downloading the icon once for both sizes. Images are never enlarged, so a small icon upload prints soft; upload a big one or an SVG. An emoji icon prints large on the disc; with no icon there's no disc.
 - **Print footer** (owner request, 2026-12-01): `pageCss()` in pages.js. Left: "Sunnyvale · Updated 11/9/26" (`fmtShortDate()`, M/D/YY in the site time zone); "KMVT 15" and "SOP" were dropped (owner). Right: "Page 1", with no "of N", because Chrome's `counter(pages)` always counts the cover and CSS can't subtract from it.
 - **All photos and page icons are WebP, quality 85** (owner request), with transparency kept. On the real Sunnyvale images this cut 5.9 MB of PNG/JPEG to 1.1 MB, and UI text is indistinguishable at 1:1. SVGs pass through unchanged. No PNG/JPEG fallback: every current browser, and Chrome's print, handles WebP.

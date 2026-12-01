@@ -50,6 +50,7 @@ test("builds a home page plus one page per SOP, leaving out Template", async () 
   assert.match(sv, /@bottom-left\{content:"Sunnyvale · Updated 10\/9\/26";/);
   assert.match(sv, /@bottom-right\{content:"Page " counter\(page\);/, "no \"of N\": Chrome's total would count the cover");
   assert.match(sv, /<link rel="stylesheet" href="assets\/site\.css\?v=[0-9a-f]{8}">/);
+  for (const page of [sv, home]) assert.ok(page.includes('<link rel="stylesheet" href="https://use.typekit.net/bqk6vot.css">'), "brand fonts from KMVT's Adobe Fonts project");
   assert.match(sv, /<script src="assets\/site\.js\?v=[0-9a-f]{8}" defer><\/script>/);
   assert.match(sv, /<img src="assets\/img\/[0-9a-f]{12}\.webp" alt="parking_sunnyvale\.jpg" width="2000" height="1333">/);
   const anchor = OPERATOR_PC_BLOCK.replace(/-/g, "");

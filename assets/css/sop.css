@@ -3,8 +3,8 @@
   --purple:#7a257a; --blue:#5275ba; --green:#009d84;
   --ink:#231f2a; --muted:#6f6a76; --rule:#e2dee7;
   --card-bg:#f5f4f2; --card-border:#e4e1e6;
-  --font-head:"Brandon Grotesque","brandon-grotesque","Jost","Futura PT",system-ui,sans-serif;
-  --font-body:"Futura PT","futura-pt","Jost","Futura",system-ui,sans-serif;
+  --font-head:"brandon-grotesque","KMVT Head","Jost",system-ui,sans-serif;
+  --font-body:"futura-pt","Futura PT","Jost","Futura",system-ui,sans-serif;
   --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   /* callout tones: background / accent */
   --gray-bg:#f1f1ef;   --gray-ac:#787774;
@@ -29,13 +29,13 @@ body{margin:0;background:#fff;color:var(--ink);font-family:var(--font-body);
 .lockup{height:30pt;width:auto;aspect-ratio:710.2/92.9;flex:none;color:var(--purple);display:block;overflow:visible}
 .title-block{margin:0 0 14pt}
 .eyebrow{font-family:var(--font-head);font-weight:700;color:var(--muted);font-size:9.5pt;margin:0 0 1pt;letter-spacing:.01em}
-h1.doc-title{font-family:var(--font-head);font-weight:800;color:var(--blue);font-size:26pt;line-height:1.05;margin:0}
+h1.doc-title{font-family:var(--font-head);font-weight:700;color:var(--blue);font-size:26pt;line-height:1.05;margin:0}
 .doc-meta{color:var(--muted);font-size:9pt;margin:4pt 0 0}
 
 /* headings */
 h2,h3,h4,h5,h6{font-family:var(--font-head);line-height:1.15;margin:0;break-after:avoid;page-break-after:avoid}
-h2.h1{font-weight:800;color:var(--ink);font-size:19pt;margin:20pt 0 8pt}
-h3.h2{font-weight:800;color:var(--ink);font-size:14pt;margin:14pt 0 7pt}
+h2.h1{font-weight:700;color:var(--ink);font-size:19pt;margin:20pt 0 8pt}
+h3.h2{font-weight:700;color:var(--ink);font-size:14pt;margin:14pt 0 7pt}
 h4.h3{font-weight:700;color:var(--ink);font-size:12pt;margin:10pt 0 5pt}
 h5.h4{font-weight:700;color:var(--ink);font-size:10.5pt;margin:9pt 0 3pt}
 h3.h2.section-head{font-size:13pt;margin-top:12pt}
@@ -45,7 +45,7 @@ h3.h2.section-head{font-size:13pt;margin-top:12pt}
 /* step title badge */
 .step-title{display:flex;align-items:center;gap:7pt;font-weight:800;color:var(--ink);font-size:12.5pt}
 .step-num{flex:none;display:inline-grid;place-items:center;width:17pt;height:17pt;border-radius:50%;
-  background:var(--blue);color:#fff;font-size:9.5pt;font-weight:800;line-height:1}
+  background:var(--blue);color:#fff;font-size:9.5pt;font-weight:700;line-height:1}
 
 /* text */
 p{margin:0 0 5pt}

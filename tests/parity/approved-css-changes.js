@@ -56,4 +56,30 @@ export default [
     from: "figure.photo img{display:block;max-width:100%;max-height:4.5in;width:auto;height:auto;border-radius:4pt}",
     to: "figure.photo img{display:block;width:100%;height:auto;border-radius:4pt}",
   },
+  {
+    date: "2026-12-01",
+    why: "Owner: Brandon Grotesque and Futura PT from KMVT's Adobe Fonts project, as on kmvt15.org; offline, an installed Brandon Bold, else Jost (fonts.css).",
+    from: '  --font-head:"Brandon Grotesque","brandon-grotesque","Jost","Futura PT",system-ui,sans-serif;\n' +
+      '  --font-body:"Futura PT","futura-pt","Jost","Futura",system-ui,sans-serif;',
+    to: '  --font-head:"brandon-grotesque","KMVT Head","Jost",system-ui,sans-serif;\n' +
+      '  --font-body:"futura-pt","Futura PT","Jost","Futura",system-ui,sans-serif;',
+  },
+  {
+    date: "2026-12-01",
+    why: "Owner: headings were 'rendering too bold'. They're Brandon Bold (700); 800 picked Black.",
+    from: "h1.doc-title{font-family:var(--font-head);font-weight:800;",
+    to: "h1.doc-title{font-family:var(--font-head);font-weight:700;",
+  },
+  {
+    date: "2026-12-01",
+    why: "Owner: section headings in Brandon Bold (700), not Black.",
+    from: "h2.h1{font-weight:800;color:var(--ink);font-size:19pt;margin:20pt 0 8pt}\nh3.h2{font-weight:800;",
+    to: "h2.h1{font-weight:700;color:var(--ink);font-size:19pt;margin:20pt 0 8pt}\nh3.h2{font-weight:700;",
+  },
+  {
+    date: "2026-12-01",
+    why: "Owner: step-number badges in Brandon Bold (700), not Black.",
+    from: "  background:var(--blue);color:#fff;font-size:9.5pt;font-weight:800;line-height:1}",
+    to: "  background:var(--blue);color:#fff;font-size:9.5pt;font-weight:700;line-height:1}",
+  },
 ];

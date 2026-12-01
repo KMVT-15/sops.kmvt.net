@@ -1,12 +1,12 @@
-/* Jost (SIL OFL, see fonts/OFL-Jost.txt): the free stand-in for Brandon Grotesque / Futura PT.
-   Served from the site itself, so pages look and print the same with no internet access. */
+/* Jost (SIL OFL, see fonts/OFL-Jost.txt): the free stand-in for Brandon Grotesque / Futura PT, which come from
+   Adobe Fonts (src/pages.js). Served from the site itself, so pages still work with no internet access. */
 @font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jost-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Jost';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/jost-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Jost';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jost-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Jost';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/jost-latin-800-normal.woff2) format('woff2')}
 @font-face{font-family:'Jost';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-italic.woff2) format('woff2')}
-/* Title of the printed cover (site.css): Brandon Grotesque Bold when it's installed, else Jost Bold. It needs a
-   name of its own because Brandon's files label Bold as weight 450 and Black as 500, so asking the family for
-   bold (700) picks Black. */
-@font-face{font-family:'KMVT Cover Title';font-style:normal;font-weight:700;font-display:swap;src:local('Brandon Grotesque Bold'),local('BrandonGrotesque-Bold'),url(fonts/jost-latin-700-normal.woff2) format('woff2')}
+/* Headings when Adobe Fonts can't load (offline; see ADOBE_FONTS in src/pages.js): an installed Brandon Grotesque
+   Bold, else Jost. A family of its own because Brandon's desktop files label Bold as weight 450 and Black as 500,
+   so asking them for 700 would pick Black. Headings only use 700; any heavier request gets this face too. */
+@font-face{font-family:'KMVT Head';font-style:normal;font-weight:700;font-display:swap;src:local('Brandon Grotesque Bold'),local('BrandonGrotesque-Bold'),url(fonts/jost-latin-700-normal.woff2) format('woff2')}

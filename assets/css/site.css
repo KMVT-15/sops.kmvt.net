@@ -88,7 +88,7 @@ html.print-measure figure.photo img[data-print-scale]{width:calc(var(--print-sca
   .cover-emoji{font-size:130pt;line-height:1}
   .cover-titles{position:absolute;left:.75in;right:.75in;top:6.45in}
   .cover-eyebrow{margin:0;font-family:var(--font-body);font-weight:400;font-size:26pt;line-height:1.15}
-  .cover-title{margin:.06in 0 0 -.05in;font-family:'KMVT Cover Title',var(--font-head);font-weight:700;line-height:1;text-wrap:balance}
+  .cover-title{margin:.06in 0 0 -.05in;font-family:var(--font-head);font-weight:700;line-height:1;text-wrap:balance}
   .cover-updated{position:absolute;left:.75in;bottom:.75in;margin:0;font-size:15pt;opacity:.9}
 }
 
@@ -122,10 +122,10 @@ a.button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .sop-link:hover{background:#fff;border-color:#cdb9cd}
 .sop-icon{flex:none;width:28pt;height:28pt;display:grid;place-items:center;border-radius:5pt;overflow:hidden}
 .sop-icon img{width:100%;height:100%;object-fit:contain}
-.sop-icon.mono{background:#efe2ef;color:var(--purple);font-family:var(--font-head);font-weight:800;font-size:13pt;line-height:1}
+.sop-icon.mono{background:#efe2ef;color:var(--purple);font-family:var(--font-head);font-weight:700;font-size:13pt;line-height:1}
 .sop-icon.emoji{font-size:19pt;line-height:1}
 .sop-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.5pt}
-.sop-name{font-family:var(--font-head);font-weight:800;font-size:14pt;line-height:1.15}
+.sop-name{font-family:var(--font-head);font-weight:700;font-size:14pt;line-height:1.15}
 .sop-meta{font-size:9pt;color:var(--muted)}
 .sop-chev{flex:none;width:14pt;height:14pt;color:var(--muted);transition:color .12s ease,transform .12s ease}
 .sop-link:hover .sop-chev{color:var(--purple);transform:translateX(2px)}

@@ -6,6 +6,10 @@ import { compact } from "./notion.js";
 const LOGO = readFileSync(new URL("../assets/logo.svg", import.meta.url), "utf8").trim();
 const EYEBROW = "Standard Operating Procedure";
 const GENERATOR = "city-sops";
+// KMVT's Adobe Fonts web project (Brandon Grotesque, Futura PT), the same one kmvt15.org uses. The license
+// covers only Adobe's embed, so never self-host the Brandon or Futura files. Offline, pages fall back to
+// fonts.css: an installed Brandon Bold for headings, else Jost.
+const ADOBE_FONTS = "https://use.typekit.net/bqk6vot.css";
 
 const head = (title, cssHref, extra = "") => `<!doctype html>
 <html lang="en">
@@ -14,6 +18,7 @@ const head = (title, cssHref, extra = "") => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="${GENERATOR}">
 <title>${esc(title)}</title>
+<link rel="stylesheet" href="${ADOBE_FONTS}">
 <link rel="stylesheet" href="${esc(cssHref)}">${extra}
 </head>`;
 
@@ -25,8 +30,8 @@ const head = (title, cssHref, extra = "") => `<!doctype html>
 function pageCss(title, updated) {
   const safe = (s) => s.replace(/["\\<>]/g, "");
   const left = safe(title) + (updated ? " · Updated " + safe(updated) : "");
-  return '@page{@bottom-left{content:"' + left + '";font:8pt/1 "Futura PT","Jost",sans-serif;color:#6f6a76}' +
-    '@bottom-right{content:"Page " counter(page);font:8pt/1 "Futura PT","Jost",sans-serif;color:#6f6a76}}';
+  return '@page{@bottom-left{content:"' + left + '";font:8pt/1 "futura-pt","Futura PT","Jost",sans-serif;color:#6f6a76}' +
+    '@bottom-right{content:"Page " counter(page);font:8pt/1 "futura-pt","Futura PT","Jost",sans-serif;color:#6f6a76}}';
 }
 
 const TOC_ICON = '<svg class="toc-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" ' +
