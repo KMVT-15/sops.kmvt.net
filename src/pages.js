@@ -45,21 +45,69 @@ ${links}
 `;
 }
 
+const COVER_MAX_PT = 96;
+const COVER_MIN_PT = 40;
+// Text width in pt (7in) over an average letter width of 0.55em, which is generous for bold Jost,
+// the widest of the heading fonts, so a title sized by it fits on the line.
+const COVER_FIT = (7 * 72) / 0.55;
+
+/** Fewest characters the longest line can have when `words` are split over at most `lines` lines. */
+export function longestLine(words, lines) {
+  const len = (from, to) => words.slice(from, to).join(" ").length;
+  if (lines <= 1 || words.length <= 1) return len(0, words.length);
+  let best = Infinity;
+  for (let i = 1; i < words.length; i++) best = Math.min(best, Math.max(len(0, i), longestLine(words.slice(i), lines - 1)));
+  return best;
+}
+
+/**
+ * Font size (pt) of the title on the printed cover: as large as fits on one line, up to 96pt; a long
+ * title wraps onto 2 or 3 lines (balanced) rather than shrinking below 60pt.
+ */
+export function coverTitleSize(title) {
+  const words = title.trim().split(/\s+/);
+  let pt = COVER_MIN_PT;
+  for (const lines of [1, 2, 3]) {
+    pt = Math.min(COVER_MAX_PT, Math.floor(COVER_FIT / longestLine(words, lines)));
+    if (pt >= 60) break;
+  }
+  return Math.max(COVER_MIN_PT, pt);
+}
+
+/**
+ * The printed cover: the first page of a printout, never shown on screen (site.css). KMVT lockup on
+ * white, the page icon on a white disc over a purple field, then the title and Updated date in white.
+ */
+function cover({ title, updated, icon }) {
+  const art = icon?.cover ? `<img src="${esc(icon.cover)}" alt="">`
+    : icon?.emoji ? `<span class="cover-emoji">${esc(icon.emoji)}</span>` : "";
+  return `<section class="print-cover" aria-hidden="true">
+<div class="cover-lockup">${LOGO}</div>
+<div class="cover-field"></div>
+${art ? `<div class="cover-icon">${art}</div>\n` : ""}<div class="cover-titles">
+<p class="cover-eyebrow">${esc(EYEBROW)}</p>
+<p class="cover-title" style="font-size:${coverTitleSize(title)}pt">${esc(title)}</p>
+</div>
+${updated ? `<p class="cover-updated">Updated ${esc(updated)}</p>\n` : ""}</section>
+`;
+}
+
 /**
  * @param {object} p
  * @param {string} p.title
  * @param {string} p.updated  formatted "Updated" date, or ""
+ * @param {object|null} [p.icon]  the page icon from Assets#icon(), for the printed cover
  * @param {string} p.content  rendered body HTML
  * @param {string} p.cssHref
  * @param {string} p.jsHref  photo viewer script
  * @param {Array} p.headings  outline() of the page
  */
-export function sopPage({ title, updated, content, cssHref, jsHref, headings }) {
+export function sopPage({ title, updated, icon = null, content, cssHref, jsHref, headings }) {
   const meta = updated ? `<p class="doc-meta">Updated ${esc(updated)}</p>` : "";
   const extra = `\n<style>${pageCss(title)}</style>` + (jsHref ? `\n<script src="${esc(jsHref)}" defer></script>` : "");
   return `${head(`${title} · KMVT SOP`, cssHref, extra)}
 <body>
-${toc(headings)}<main class="sheet">
+${toc(headings)}${cover({ title, updated, icon })}<main class="sheet">
 <header class="doc-head"><a class="home-link" href="index.html" aria-label="All SOPs">${LOGO}</a></header>
 <div class="title-block">
 <p class="eyebrow">${esc(EYEBROW)}</p>

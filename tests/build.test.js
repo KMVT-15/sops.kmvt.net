@@ -3,6 +3,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSyn
 import os from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
+import sharp from "sharp";
 import { build, settings } from "../src/build.js";
 import { Notion, NotionError } from "../src/notion.js";
 import { startFakeNotion, TEST_TOKEN } from "./fake-notion.js";
@@ -67,6 +68,20 @@ test("builds a home page plus one page per SOP, leaving out Template", async () 
   for (const [, , href] of tocLinks) assert.ok(sv.includes(` id="${href.slice(1)}"`), `${href} has an anchor on the page`);
   assert.match(sv, /<\/nav>\n<div class="toc-scrim"><\/div>/, "the backdrop directly follows the outline (site.css uses +)");
   assert.doesNotMatch(home, /class="toc"/, "the home page has no outline");
+
+  // printed cover: before the document, with the page icon at print size
+  const svCover = /<section class="print-cover" aria-hidden="true">.*?<\/section>/s.exec(sv)[0];
+  assert.ok(sv.indexOf(svCover) < sv.indexOf('<main class="sheet">'), "the cover comes before the document, outside what site.js measures");
+  assert.match(svCover, /<div class="cover-lockup"><svg class="lockup"/);
+  assert.match(svCover, /<p class="cover-eyebrow">Standard Operating Procedure<\/p>\n<p class="cover-title" style="font-size:96pt">Sunnyvale<\/p>/);
+  assert.match(svCover, /<p class="cover-updated">Updated October 9, 2026<\/p>/);
+  const coverIcon = /<div class="cover-icon"><img src="(assets\/icons\/[0-9a-f]{12}\.webp)" alt=""><\/div>/.exec(svCover)[1];
+  const homeIcon = /<span class="sop-icon"><img src="(assets\/icons\/[0-9a-f]{12}\.webp)"/.exec(home)[1];
+  assert.equal((await sharp(path.join(out, homeIcon)).metadata()).width, 128);
+  assert.equal((await sharp(path.join(out, coverIcon)).metadata()).width, 256, "the cover keeps the icon's full 256px, never enlarged");
+  assert.equal(fake.calls.filter((c) => c.path === "/files/sunnyvale.png").length, 1, "the icon is downloaded once for both sizes");
+  assert.match(/<section class="print-cover".*?<\/section>/s.exec(ex)[0], /<div class="cover-icon"><span class="cover-emoji">🏛️<\/span><\/div>/);
+  assert.doesNotMatch(home, /print-cover/, "the home page has no cover");
   assert.match(ex, /<a href="sunnyvale.html" class="internal"><span class="mention">Sunnyvale<\/span><\/a>/);
   assert.match(ex, /<a href="assets\/files\/[0-9a-f]{12}-Wiring%20diagram\.pdf">Wiring diagram\.pdf<\/a>/);
   assert.doesNotMatch(ex, /must never appear/);

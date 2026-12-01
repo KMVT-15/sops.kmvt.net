@@ -6,3 +6,7 @@
 @font-face{font-family:'Jost';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/jost-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Jost';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/jost-latin-800-normal.woff2) format('woff2')}
 @font-face{font-family:'Jost';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-italic.woff2) format('woff2')}
+/* Title of the printed cover (site.css): Brandon Grotesque Bold when it's installed, else Jost Bold. It needs a
+   name of its own because Brandon's files label Bold as weight 450 and Black as 500, so asking the family for
+   bold (700) picks Black. */
+@font-face{font-family:'KMVT Cover Title';font-style:normal;font-weight:700;font-display:swap;src:local('Brandon Grotesque Bold'),local('BrandonGrotesque-Bold'),url(fonts/jost-latin-700-normal.woff2) format('woff2')}

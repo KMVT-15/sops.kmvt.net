@@ -98,7 +98,7 @@ export async function build({
     const emitted = new Set();
     for (const doc of docs) {
       const content = render(doc.model, { ...doc.ctx, targets, emitted });
-      await fs.writeFile(path.join(tmp, `${doc.slug}.html`), sopPage({ title: doc.title, updated: doc.updated, content, cssHref, jsHref, headings: doc.headings }));
+      await fs.writeFile(path.join(tmp, `${doc.slug}.html`), sopPage({ title: doc.title, updated: doc.updated, icon: doc.icon, content, cssHref, jsHref, headings: doc.headings }));
       log(`• ${doc.title} → ${doc.slug}.html`);
     }
     for (const doc of docs) {

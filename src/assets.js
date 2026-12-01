@@ -11,6 +11,7 @@ import { fileName } from "./convert.js";
 
 export const PHOTO_MAX_PX = 2000; // keeps typical screenshots at full resolution for the full-screen view
 const ICON_PX = 128;
+const COVER_ICON_PX = 800; // the printed cover shows the icon 2.6in wide: about 300 dpi
 // WebP q85: ~6x smaller than PNG for the Sunnyvale screenshots, with UI text indistinguishable at 1:1.
 export const WEBP_QUALITY = 85;
 // Part of every image cache key, so changing size or format re-processes cached images.
@@ -106,14 +107,21 @@ export class Assets {
     }
   }
 
-  /** Page icon -> { emoji } | { src } | null. */
+  /**
+   * Page icon -> { emoji } | { src, cover } | null. `src` is the small home-page icon; `cover` is the
+   * same image at print size for the printed cover (never enlarged, so a small upload stays small).
+   */
   async icon(icon) {
     if (!icon) return null;
     if (icon.type === "emoji") return { emoji: icon.emoji };
     const url = icon.file?.url || icon.external?.url;
     if (!url || !this.images) return null;
+    let raw; // downloaded at most once, for whichever size isn't cached
+    const fetchOnce = () => (raw ??= this.download(url));
+    const sized = (px) => this.cached(`icon-${px}-${RECIPE}`, url, "icons", async (buf) => processImage(buf, fileName(url), px), fetchOnce);
     try {
-      return await this.cached(`icon-${ICON_PX}-${RECIPE}`, url, "icons", async (raw) => processImage(raw, fileName(url), ICON_PX));
+      const [small, cover] = await Promise.all([sized(ICON_PX), sized(COVER_ICON_PX)]);
+      return { src: small.src, cover: cover.src };
     } catch (e) {
       this.warn(`couldn't download page icon: ${e.message}`);
       return null;
@@ -133,7 +141,7 @@ export class Assets {
     }
   }
 
-  async cached(kind, url, subdir, process) {
+  async cached(kind, url, subdir, process, fetchRaw = () => this.download(url)) {
     const key = sha1(`${kind}|${stableUrl(url)}`).slice(0, 20);
     this.used.add(key);
     const metaPath = path.join(this.cacheDir, `${key}.json`);
@@ -147,7 +155,7 @@ export class Assets {
       }
     }
     if (!result) {
-      result = await process(await this.download(url));
+      result = await process(await fetchRaw());
       await fs.mkdir(this.cacheDir, { recursive: true });
       const { buf, ...meta } = result;
       await fs.writeFile(dataPath, buf);

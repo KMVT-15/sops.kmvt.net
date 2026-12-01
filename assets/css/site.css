@@ -68,6 +68,30 @@ html.print-measure figure.photo img[data-print-scale]{width:calc(var(--print-sca
   figure.photo img[data-print-scale]{width:calc(var(--print-scale) * 100%)}
 }
 
+/* printed cover (src/pages.js cover()): the first page of a printout, edge to edge on US Letter, with no
+   footer; never shown on screen. It counts as page 1, so the SOP itself starts on "Page 2 of N". Browsers
+   without named pages (@page cover) print no cover, rather than one split across pages. It sits outside
+   .sheet and ends with a page break, so it doesn't move anything assets/site.js measures. */
+.print-cover{display:none}
+@page cover{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+@media print{
+  @supports (page:cover){
+    .print-cover{display:block;page:cover;break-after:page;position:relative;width:8.5in;height:11in;overflow:hidden;
+      background:#fff;color:#fff}
+  }
+  .cover-lockup{position:absolute;left:.75in;top:.8in;width:3.7in}
+  .cover-lockup .lockup{width:100%;height:auto}
+  .cover-field{position:absolute;left:0;right:0;top:4.35in;bottom:0;background:var(--purple)}
+  .cover-icon{position:absolute;left:.5in;top:2.8in;width:3.1in;height:3.1in;border-radius:50%;background:#fff;
+    display:grid;place-items:center;overflow:hidden}
+  .cover-icon img{display:block;width:2.6in;height:2.6in;object-fit:contain}
+  .cover-emoji{font-size:130pt;line-height:1}
+  .cover-titles{position:absolute;left:.75in;right:.75in;top:6.45in}
+  .cover-eyebrow{margin:0;font-family:var(--font-body);font-weight:400;font-size:26pt;line-height:1.15}
+  .cover-title{margin:.06in 0 0 -.05in;font-family:'KMVT Cover Title',var(--font-head);font-weight:700;line-height:1;text-wrap:balance}
+  .cover-updated{position:absolute;left:.75in;bottom:.75in;margin:0;font-size:15pt;opacity:.9}
+}
+
 /* a paragraph that's only a link becomes a button (Notion's own buttons can't be read by its API) */
 .buttons{display:flex;flex-wrap:wrap;gap:6pt;margin:2pt 0 7pt}
 a.button{display:inline-block;padding:5pt 11pt;border-radius:5pt;background:var(--purple);color:#fff;
