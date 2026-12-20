@@ -185,6 +185,7 @@ async function writeStatic(siteDir) {
   await fs.writeFile(path.join(siteDir, "assets", "site.css"), css);
   await fs.writeFile(path.join(siteDir, "assets", "site.js"), js);
   await fs.cp(path.join(ROOT, "assets", "fonts"), path.join(siteDir, "assets", "fonts"), { recursive: true });
+  await fs.copyFile(path.join(ROOT, "assets", "favicon.png"), path.join(siteDir, "assets", "favicon.png"));
   const v = (s) => createHash("sha1").update(s).digest("hex").slice(0, 8);
   return { cssHref: `assets/site.css?v=${v(css)}`, jsHref: `assets/site.js?v=${v(js)}` };
 }

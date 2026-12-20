@@ -18,6 +18,7 @@ const head = (title, cssHref, extra = "") => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="${GENERATOR}">
 <title>${esc(title)}</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="${ADOBE_FONTS}">
 <link rel="stylesheet" href="${esc(cssHref)}">${extra}
 </head>`;
